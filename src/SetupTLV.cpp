@@ -6,12 +6,21 @@ bool R5SetupTLV(InputTDM &aidata, ControlTLV320ADC &ctlv, bool offs,
   Input::SOURCE source = aisettings.source();
   ControlTLV320ADC::IMPEDANCE impedance = ControlTLV320ADC::IMP_025;
   ControlTLV320ADC::COUPLING coupling = ControlTLV320ADC::DC_CPL;
+  uint8_t slot_offs = offs ? 4 : 0;
+  uint8_t ASI_CFG0 = 0x00;
+  ASI_CFG0 |= 0x01; // TX_FILL
+  // TODO: set TX_EDGE at high sampling rates?
+  // ASI_CFG0 |= 0x02; // TX_EDGE
+  uint8_t ASI_CFG1 = 0x00;
+  ASI_CFG1 |= 0x80; // TX_LSB
+  if (!offs) {
+    ASI_CFG1 |= 0x20; // TX_KEEPER
+  }
   ctlv.begin();
   if (!ctlv.available()) {
     Serial.println("not available");
     return false;
   }
-  uint8_t slot_offs = offs ? 4 : 0;
   ctlv.setRate(aidata, aisettings.rate());
   /*
   ControlTLV320ADC::HIGHPASS hp = ControlTLV320ADC::LOW_HP;
@@ -39,12 +48,12 @@ bool R5SetupTLV(InputTDM &aidata, ControlTLV320ADC &ctlv, bool offs,
     }
     ctlv.setSmoothGainChange(false);
     ctlv.setGainDecibel(aidata, aisettings.gainDecibel());
-    ctlv.setupTDM(aidata);
+    ctlv.setupTDM(aidata, ASI_CFG0, ASI_CFG1);
   }
   else {
     // channels not recorded, but need to be configured to not corrupt TDM bus:
     ctlv.setupChannels(4, source, impedance, coupling, -1, slot_offs);
-    ctlv.setupTDM();
+    ctlv.setup(true, ASI_CFG0, ASI_CFG1);
     ctlv.powerdown();
     Serial.println("powered down");
   }
