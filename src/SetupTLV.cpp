@@ -74,6 +74,10 @@ void R5SetupTLVs(Input &aidata, const InputSettings &aisettings,
     static_cast<InputTDM&>(aidata).setReverse(4);
   else
     static_cast<InputTDM&>(aidata).setReverse(1);
+  uint8_t SRE = 0;
+  uint8_t SPEED = 2;
+  uint8_t DSE = 6;
+  static_cast<InputTDM&>(aidata).configurePins(false, SRE, SPEED, DSE);
   stream.println();
 }
 
