@@ -110,7 +110,7 @@ void setup() {
 	       blinksettings.blinkTimeout(),
 	       blinksettings.syncTimeout());
   logger.initialDelay(settings.initialDelay());
-  diagnostic_menu.updateCPUSpeed();
+  diagnostic_menu.update();
   logger.start(settings.fileTime(), config, ampl_info);
 }
 

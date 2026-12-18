@@ -96,7 +96,7 @@ void setup() {
   logger.startInput(0, &config);
   logger.setup(settings.path(), settings.fileName(), SOFTWARE);
   logger.initialDelay(settings.initialDelay());
-  diagnostic_menu.updateCPUSpeed();
+  diagnostic_menu.update();
   logger.start(settings.fileTime(), config);
 }
 

@@ -182,6 +182,7 @@ void setupBoard() {
   powerupTLVs(tlvs, NTLVS, TLV_SHDNZ_PIN);
   can.begin();
   logger.powerDownCAN();
+  diagnostic_menu.update();
 }
 
 
@@ -239,7 +240,7 @@ void setup() {
     	       blinksettings.blinkTimeout(),
 	       blinksettings.syncTimeout());
   logger.initialDelay(timing.initialDelay(), timing.stopTime());
-  diagnostic_menu.updateCPUSpeed();
+  diagnostic_menu.update();
   logger.start(settings.fileTime(), config, ampl_info);
 }
 

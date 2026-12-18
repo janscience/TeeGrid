@@ -120,7 +120,7 @@ void setup() {
                SOFTWARE, blinksettings.randomBlinks());
   buttons.add(BUTTON_PIN, INPUT_PULLUP, toggle_save);
   logger.initialDelay(0.0);
-  diagnostic_menu.updateCPUSpeed();
+  diagnostic_menu.update();
 }
 
 

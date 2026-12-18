@@ -196,7 +196,7 @@ void setup() {
   syncblink.setTiming(5000);
   syncblink.setSingle();
   syncblink.blinkSingle(0, 2000);
-  diagnostic_menu.updateCPUSpeed();
+  diagnostic_menu.update();
   String fname = filename;
   fname.replace("-sensors", "-metadata.yml");
   FsFile file = sdcard.openWrite(fname.c_str());
