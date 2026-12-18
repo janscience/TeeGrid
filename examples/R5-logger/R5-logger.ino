@@ -233,7 +233,7 @@ void setup() {
   settings.preparePaths();
   logger.preparePaths(settings);
   R5SetupTLVs(aidata, aisettings, tlvs, NTLVS);
-  logger.startInput(aisettings.nchannels());
+  logger.startInput(aisettings.nchannels(), &config);
   logger.setup(settings.path(), settings.fileName(),
                SOFTWARE, blinksettings.randomBlinks(),
     	       blinksettings.blinkTimeout(),

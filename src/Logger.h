@@ -48,7 +48,7 @@ public:
   void reportBlink(Stream &stream=Serial) const;
 
   // Initialze, check and start analog input.
-  void startInput(uint8_t nchannels=0);
+  void startInput(uint8_t nchannels=0, Config *config=0);
   
   // Initialize recording directory and file metadata.
   void setup(const char *path, const char *filename,

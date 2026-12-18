@@ -93,7 +93,7 @@ void setup() {
   aisettings.configure(&aidata);
   settings.preparePaths();
   setupTestSignals(signalPins, PULSE_FREQUENCY);
-  logger.startInput();
+  logger.startInput(0, &config);
   logger.setup(settings.path(), settings.fileName(), SOFTWARE);
   logger.initialDelay(settings.initialDelay());
   diagnostic_menu.updateCPUSpeed();

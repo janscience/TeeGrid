@@ -132,8 +132,6 @@ void Logger::configure(Config &config, Storage &storage) {
   // menu:
   if (Serial)
     config.execute();
-  config.report();
-  Serial.println();
 }
 
 
@@ -197,12 +195,16 @@ void Logger::reportBlink(Stream &stream) const {
 }
 
 
-void Logger::startInput(uint8_t nchannels) {
+void Logger::startInput(uint8_t nchannels, Config *config) {
   StatusLED.switchOff();
   AIInput.begin();
   if (!AIInput.check(nchannels)) {
     Serial.println("Fix ADC settings and check your hardware.");
     halt(2);
+  }
+  if (config != 0) {
+    config->report();
+    Serial.println();
   }
   AIInput.start();
   AIInput.report();

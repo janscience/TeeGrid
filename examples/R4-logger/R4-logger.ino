@@ -132,7 +132,7 @@ void setup() {
     deviceid.read();
   settings.preparePaths(deviceid);
   R4SetupPCMs(aidata, aisettings, pcms, NPCMS);
-  logger.startInput(aisettings.nchannels());
+  logger.startInput(aisettings.nchannels(), &config);
   logger.setup(settings.path(), settings.fileName(),
                SOFTWARE, blinksettings.randomBlinks(),
     	       blinksettings.blinkTimeout(),

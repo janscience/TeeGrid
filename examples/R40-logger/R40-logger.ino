@@ -104,7 +104,7 @@ void setup() {
   logger.setCPUSpeed(aisettings.rate());
   settings.preparePaths();
   R40SetupPCMs(aidata, aisettings, pcms, NPCMS);
-  logger.startInput(aisettings.nchannels());
+  logger.startInput(aisettings.nchannels(), &config);
   logger.setup(settings.path(), settings.fileName(),
                SOFTWARE, blinksettings.randomBlinks(),
 	       blinksettings.blinkTimeout(),
